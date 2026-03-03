@@ -38,10 +38,18 @@ def main():
             thing1.update(dt)
         for a in asteroids:
                 occur = Player1.collides_with(a)
+               
                 if occur == True:
                     log_event("player_hit")
                     print("Game over!")
                     sys.exit()
+                for s in shots:
+                    hitoccur = s.collides_with(a)
+                    if hitoccur == True:
+                        log_event("asteroid_shot")
+                        a.split()
+                        s.kill()
+
         for thing2 in drawable:
             thing2.draw(screen)
         for thing3 in asteroids:
